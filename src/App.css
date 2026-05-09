@@ -1,0 +1,39 @@
+.container {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+
+.order-details {
+  flex: 1;
+  border: 1px solid #ccc;
+  padding: 10px;
+}
+
+.menu-items {
+  flex: 2;
+  border: 1px solid #ccc;
+  padding: 10px;
+}
+
+.menu-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px;
+  cursor: pointer;
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.menu-item:hover {
+  background: #eee;
+}
