@@ -4,6 +4,7 @@ import type { OrderItem } from "./types";
 import MenuItem from "./components/MenuItem";
 import "./App.css";
 import Order from "./components/Order";
+import Total from "./components/Total";
 
 const App = () => {
   const [order, setOrder] = useState<OrderItem[]>([]);
@@ -39,9 +40,17 @@ const App = () => {
     });
   };
 
+  const totalPrice = order.reduce((acc, orderItem) => {
+    const menuItem = MENU.find((m) => m.name === orderItem.name);
+    return acc + (menuItem ? menuItem.price * orderItem.count : 0);
+  }, 0);
+
   return (
     <div className="container">
-      <Order items={order} onRemoveOne={removeOne} onClearAll={clearAll} />
+      <div className="order-side">
+        <Order items={order} onRemoveOne={removeOne} onClearAll={clearAll} />
+        {order.length > 0 && <Total value={totalPrice} />}
+      </div>
       <div className="menu-items">
         <h2>Add items</h2>
         <div className="menu-grid">

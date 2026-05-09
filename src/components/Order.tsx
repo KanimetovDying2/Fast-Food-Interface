@@ -1,4 +1,5 @@
 import type { OrderItem } from "../types";
+import { MENU } from "../constants";
 
 interface Props {
   items: OrderItem[];
@@ -15,35 +16,41 @@ const Order = ({ items, onRemoveOne, onClearAll }: Props) => {
         <p>Order is empty! Please add some items!</p>
       ) : (
         <>
-          {items.map((item) => (
-            <div
-              key={item.name}
-              className="order-row"
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                marginBottom: "10px",
-              }}
-            >
-              <span>
-                <strong>{item.name}</strong> x {item.count}
-              </span>
-              <button
-                onClick={() => onRemoveOne(item.name)}
-                className="btn-remove"
-              >
-                Cancel
-              </button>
-            </div>
-          ))}
+          {items.map((item) => {
+            const menuItem = MENU.find((m) => m.name === item.name);
+            const itemTotalPrice = menuItem ? menuItem.price * item.count : 0;
 
+            return (
+              <div
+                key={item.name}
+                className="order-row"
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  marginBottom: "10px",
+                  alignItems: "center",
+                }}
+              >
+                <span>
+                  <strong>{item.name}</strong> x {item.count} - {itemTotalPrice}{" "}
+                  KGS
+                </span>
+                <button
+                  onClick={() => onRemoveOne(item.name)}
+                  className="btn-remove"
+                >
+                  Remove
+                </button>
+              </div>
+            );
+          })}
           <hr />
           <button
             onClick={onClearAll}
             className="btn-clear-all"
-            style={{ marginTop: "10px", width: "100%" }}
+            style={{ width: "100%" }}
           >
-            Cancel all
+            Remove All
           </button>
         </>
       )}
