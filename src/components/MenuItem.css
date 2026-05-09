@@ -1,0 +1,28 @@
+.menu-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  transition: all 0.2s ease-in-out;
+}
+
+.menu-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  border-color: #ddd;
+}
+
+.menu-item img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+}
+
+.item-name {
+  display: block;
+}

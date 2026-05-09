@@ -1,5 +1,6 @@
 import type { OrderItem } from "../types";
 import { MENU } from "../constants";
+import "./Order.css";
 
 interface Props {
   items: OrderItem[];
@@ -21,20 +22,12 @@ const Order = ({ items, onRemoveOne, onClearAll }: Props) => {
             const itemTotalPrice = menuItem ? menuItem.price * item.count : 0;
 
             return (
-              <div
-                key={item.name}
-                className="order-row"
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  marginBottom: "10px",
-                  alignItems: "center",
-                }}
-              >
-                <span>
-                  <strong>{item.name}</strong> x {item.count} - {itemTotalPrice}{" "}
-                  KGS
-                </span>
+              <div key={item.name} className="order-row">
+                <div className="order-info">
+                  <span className="order-name">{item.name}</span>
+                  <span className="order-count">x {item.count}</span>
+                  <span className="order-price">{itemTotalPrice} KGS</span>
+                </div>
                 <button
                   onClick={() => onRemoveOne(item.name)}
                   className="btn-remove"
@@ -45,11 +38,7 @@ const Order = ({ items, onRemoveOne, onClearAll }: Props) => {
             );
           })}
           <hr />
-          <button
-            onClick={onClearAll}
-            className="btn-clear-all"
-            style={{ width: "100%" }}
-          >
+          <button onClick={onClearAll} className="btn-clear-all">
             Remove All
           </button>
         </>

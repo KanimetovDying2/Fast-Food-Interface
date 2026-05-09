@@ -1,39 +1,27 @@
 .container {
   display: flex;
-  gap: 20px;
+  gap: 30px;
+  max-width: 1000px;
+  margin: 40px auto;
   padding: 20px;
+  align-items: flex-start;
 }
 
-.order-details {
+.order-side {
   flex: 1;
-  border: 1px solid #ccc;
-  padding: 10px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  min-height: 300px;
 }
 
 .menu-items {
-  flex: 2;
-  border: 1px solid #ccc;
-  padding: 10px;
+  flex: 1.5;
 }
 
 .menu-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.menu-item {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   gap: 15px;
-  padding: 10px;
-  cursor: pointer;
-  background: #f9f9f9;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  text-align: left;
-}
-
-.menu-item:hover {
-  background: #eee;
 }

@@ -1,3 +1,4 @@
+import "./MenuItem.css";
 import type { Ingredient } from "../types";
 
 interface Props {
@@ -8,10 +9,10 @@ interface Props {
 const MenuItem = ({ item, onClick }: Props) => {
   return (
     <button className="menu-item" onClick={onClick}>
-      <img src={item.image} alt={item.name} style={{ width: "50px" }} />
+      <img src={item.image} alt={item.name} />
       <div className="menu-item-info">
-        <strong>{item.name}</strong>
-        <span>Price: {item.price} KGS</span>
+        <span className="item-name">{item.name}</span>
+        <span className="item-price">Price: {item.price} KGS</span>
       </div>
     </button>
   );
