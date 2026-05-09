@@ -8,7 +8,7 @@ interface Props {
 
 const MenuItem = ({ item, onClick }: Props) => {
   return (
-    <button className="menu-item" onClick={onClick}>
+    <button type="button" className="menu-item" onClick={onClick}>
       <img src={item.image} alt={item.name} />
       <div className="menu-item-info">
         <span className="item-name">{item.name}</span>

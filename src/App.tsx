@@ -2,9 +2,9 @@ import { useState } from "react";
 import { MENU } from "./constants";
 import type { OrderItem } from "./types";
 import MenuItem from "./components/MenuItem";
-import "./App.css";
 import Order from "./components/Order";
 import Total from "./components/Total";
+import "./App.css";
 
 const App = () => {
   const [order, setOrder] = useState<OrderItem[]>([]);

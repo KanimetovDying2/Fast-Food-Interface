@@ -1,5 +1,5 @@
 import type { OrderItem } from "../types";
-import { MENU } from "../constants";
+import OrderRow from "./OrderRow";
 import "./Order.css";
 
 interface Props {
@@ -17,28 +17,16 @@ const Order = ({ items, onRemoveOne, onClearAll }: Props) => {
         <p>Order is empty! Please add some items!</p>
       ) : (
         <>
-          {items.map((item) => {
-            const menuItem = MENU.find((m) => m.name === item.name);
-            const itemTotalPrice = menuItem ? menuItem.price * item.count : 0;
-
-            return (
-              <div key={item.name} className="order-row">
-                <div className="order-info">
-                  <span className="order-name">{item.name}</span>
-                  <span className="order-count">x {item.count}</span>
-                  <span className="order-price">{itemTotalPrice} KGS</span>
-                </div>
-                <button
-                  onClick={() => onRemoveOne(item.name)}
-                  className="btn-remove"
-                >
-                  Remove
-                </button>
-              </div>
-            );
-          })}
+          {items.map((item) => (
+            <OrderRow
+              key={item.name}
+              name={item.name}
+              count={item.count}
+              onRemove={() => onRemoveOne(item.name)}
+            />
+          ))}
           <hr />
-          <button onClick={onClearAll} className="btn-clear-all">
+          <button type="button" onClick={onClearAll} className="btn-clear-all">
             Remove All
           </button>
         </>
